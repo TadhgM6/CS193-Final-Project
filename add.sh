@@ -4,7 +4,8 @@
 # Make no duplicates
 
 if [ $# -eq 1 ]; then
-	# pretty sure it's Command Substitution, set variable to output
+	# command substitution
+	# initialize with $() if variable is set to an output
 	COUNT=$(grep -i "$1-" Instruments.txt | wc -l)
 	if [[ $COUNT -ne 0 ]]; then
 		echo "Instrument already exists"
@@ -40,8 +41,7 @@ elif [ $# -eq 2 ]; then
                 tolower($1) == tolower(name) {$day += minutes 
 			if ($11 == 0) { $10++; $11 = 1 }  
                 }
-                { print }
-        ' "Instruments.txt" > "$TMP" && mv "$TMP" "Instruments.txt"
+                { print }' "Instruments.txt" > "$TMP" && mv "$TMP" "Instruments.txt"
         exit 0
 
 
