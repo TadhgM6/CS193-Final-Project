@@ -36,7 +36,10 @@ elif [ $# -eq 2 ]; then
 	DAY=$(date +%u)     
         let DAY=$DAY+1  
  
-        TMP=$(mktemp)
+        # put each line of the txt file into a temp file
+	# if the line has the right name, alter the line before adding it
+	# replace txt file with tmp file	
+	TMP=$(mktemp)
         awk -F'-' -v OFS='-' -v name="$NAME" -v day="$DAY" -v minutes="$MINUTES" '
                 tolower($1) == tolower(name) {$day += minutes 
 			if ($11 == 0) { $10++; $11 = 1 }

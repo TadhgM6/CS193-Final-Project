@@ -8,16 +8,14 @@ It's easy to lose track of how consistently I practice my instrument. College on
 
 ## How It Works
 
-- User tells machine when they start or stop practicing, & what instrument they're practicing on
-- Program measures time between inputs, keeps track of data
-- When user requests it, gives data on average time practiced, average time this week, streak, longest streak / how long since last practice, weekly growth, etc
+- User can add an instrument to a list and tell the program how long they practiced it today
+- Program keeps track of when the user practiced what instrument
 
-PUT THE DIAGRAM HERE ______-----______--------________-------
 ![System diagram](Downloads/SystemDiagram.png)
 
 ## Tech Stack
 
-- **Language** Bash / Java
+- **Language** Bash / awt
 - **External Tools** cron
 
 ## Setup
@@ -26,18 +24,24 @@ PUT THE DIAGRAM HERE ______-----______--------________-------
 git clone https://github.com/TadhgM6/CS193-Final-Project
 cd CS193-Final-Project
 ./install.sh
+crontab -e
+# write the following lines to the crontab
+0 0 * * * CS193-Final-Project/daily.sh
+0 0 * * 1 CS193-Final-Project/daily.sh
 ```
 
 ## Usage
-[] means it doesn't exist yet
 
-- Run [/timer] command with argument [instrumentName] to start & stop timer
-- If that instrument doesn't exist, pop up a prompt to add it, can also add it with [/addInstrument] command
-- After timer stops, time practiced is put into [/times] file
-- Run [/stats] to get aforementioned stats
+- ./add.sh can take either 1 or 2 argumnts
+- With 1 argument, add an instrument to the Instruments.txt file
+- With 2 arguments, first is the instrument, second is the amount of time practiced
+- automatically adds practice time to the correct day and keeps track of practice streak
+- cat Instruments.txt to see info
+- Format: InstrumentName-MondayPracticeTime-Tue-Wed-Thu-Fri-Sat-Sun-LastWeek-Streak-HasPracticedToday-LongestStreak
 
 ## Roadmap
 
+- [ ] Display info in a cooler display
 - [ ] Record & play audio
 - [ ] Bully you into practicing more with notifications
 - [ ] Tuner
