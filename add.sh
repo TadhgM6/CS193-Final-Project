@@ -14,7 +14,7 @@ if [ $# -eq 1 ]; then
 	
 	# The info each instrument holds in the txt file
 	# Name-Mon-Tue-Wed-Thu-Fri-Sat-Sun-LastWeek-Streak-PracticedToday
-	echo "$1-0-0-0-0-0-0-0-0-0-0" >> Instruments.txt
+	echo "$1-0-0-0-0-0-0-0-0-0-0-0" >> Instruments.txt
 	exit 0
 
 # if two arguments, the second one the number of minutes added
@@ -39,7 +39,8 @@ elif [ $# -eq 2 ]; then
         TMP=$(mktemp)
         awk -F'-' -v OFS='-' -v name="$NAME" -v day="$DAY" -v minutes="$MINUTES" '
                 tolower($1) == tolower(name) {$day += minutes 
-			if ($11 == 0) { $10++; $11 = 1 }  
+			if ($11 == 0) { $10++; $11 = 1 }
+			if ($10 > $12) { $12 = $10 }	
                 }
                 { print }' "Instruments.txt" > "$TMP" && mv "$TMP" "Instruments.txt"
         exit 0
